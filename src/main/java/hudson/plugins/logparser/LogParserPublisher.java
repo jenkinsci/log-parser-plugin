@@ -66,7 +66,30 @@ public class LogParserPublisher extends Recorder implements SimpleBuildStep, Ser
         this.projectRulePath = projectRulePath;
     }
 
+    /**
+     * Create a publisher with no required arguments; rule source is configured via the setters,
+     * so Pipeline snippets only need to name the options they use.
+     */
     @DataBoundConstructor
+    public LogParserPublisher() {
+        super();
+    }
+
+    @DataBoundSetter
+    public void setUseProjectRule(boolean useProjectRule) {
+        this.useProjectRule = useProjectRule;
+    }
+
+    @DataBoundSetter
+    public void setProjectRulePath(String projectRulePath) {
+        this.projectRulePath = Util.fixEmpty(projectRulePath);
+    }
+
+    @DataBoundSetter
+    public void setParsingRulesPath(String parsingRulesPath) {
+        this.parsingRulesPath = Util.fixEmpty(parsingRulesPath);
+    }
+
     public LogParserPublisher(boolean useProjectRule, String projectRulePath, String parsingRulesPath) {
         super();
         if (useProjectRule) {
