@@ -15,6 +15,15 @@
       <f:entry title="Use Legacy Formatting (variable width font)" help="/plugin/log-parser/global_legacy_formatting.html" field="legacyFormatting">
         <f:checkbox />
       </f:entry>
+      <f:entry title="Error color" help="/plugin/log-parser/colorError.html" field="colorError">
+        <f:textbox checkMethod="post" />
+      </f:entry>
+      <f:entry title="Warning color" help="/plugin/log-parser/colorWarning.html" field="colorWarning">
+        <f:textbox checkMethod="post" />
+      </f:entry>
+      <f:entry title="Info color" help="/plugin/log-parser/colorInfo.html" field="colorInfo">
+        <f:textbox checkMethod="post" />
+      </f:entry>
     </f:advanced>
   </f:section>
 </j:jelly>

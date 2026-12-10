@@ -13,6 +13,7 @@ import hudson.tasks.BuildStepDescriptor;
 import hudson.tasks.BuildStepMonitor;
 import hudson.tasks.Publisher;
 import hudson.tasks.Recorder;
+import hudson.util.FormValidation;
 import hudson.util.ListBoxModel;
 import jenkins.model.Jenkins;
 import jenkins.tasks.SimpleBuildStep;
@@ -20,7 +21,9 @@ import net.sf.json.JSONObject;
 import org.jenkinsci.Symbol;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
+import org.kohsuke.stapler.QueryParameter;
 import org.kohsuke.stapler.StaplerRequest;
+import org.kohsuke.stapler.verb.POST;
 
 import java.io.File;
 import java.io.IOException;
@@ -144,7 +147,10 @@ public class LogParserPublisher extends Recorder implements SimpleBuildStep, Ser
             } else {
                 parsingRulesFile = new FilePath(new File(parsingRulesPath));
             }
-            final LogParserParser parser = new LogParserParser(parsingRulesFile, preformattedHtml, launcher.getChannel());
+            final DescriptorImpl descriptor = (DescriptorImpl) getDescriptor();
+            final LogParserDisplayConsts displayConsts = new LogParserDisplayConsts(
+                    descriptor.getColorError(), descriptor.getColorWarning(), descriptor.getColorInfo());
+            final LogParserParser parser = new LogParserParser(parsingRulesFile, preformattedHtml, launcher.getChannel(), displayConsts);
             parser.setDeduplicate(deduplicate);
             // Parse the build's log according to these rules and get the result
             result = parser.parseLog(build);
@@ -184,6 +190,9 @@ public class LogParserPublisher extends Recorder implements SimpleBuildStep, Ser
 
         private List<ParserRuleFile> parsingRulesGlobal = new ArrayList<>();
         private boolean useLegacyFormatting = false;
+        private String colorError = LogParserDisplayConsts.DEFAULT_COLOR_ERROR;
+        private String colorWarning = LogParserDisplayConsts.DEFAULT_COLOR_WARNING;
+        private String colorInfo = LogParserDisplayConsts.DEFAULT_COLOR_INFO;
 
         public DescriptorImpl() {
             super(LogParserPublisher.class);
@@ -224,10 +233,65 @@ public class LogParserPublisher extends Recorder implements SimpleBuildStep, Ser
             this.useLegacyFormatting = useLegacyFormatting;
         }
 
+        public String getColorError() {
+            return LogParserDisplayConsts.colorOrDefault(colorError, LogParserDisplayConsts.DEFAULT_COLOR_ERROR);
+        }
+
+        @DataBoundSetter
+        public void setColorError(String colorError) {
+            this.colorError = colorError;
+        }
+
+        public String getColorWarning() {
+            return LogParserDisplayConsts.colorOrDefault(colorWarning, LogParserDisplayConsts.DEFAULT_COLOR_WARNING);
+        }
+
+        @DataBoundSetter
+        public void setColorWarning(String colorWarning) {
+            this.colorWarning = colorWarning;
+        }
+
+        public String getColorInfo() {
+            return LogParserDisplayConsts.colorOrDefault(colorInfo, LogParserDisplayConsts.DEFAULT_COLOR_INFO);
+        }
+
+        @DataBoundSetter
+        public void setColorInfo(String colorInfo) {
+            this.colorInfo = colorInfo;
+        }
+
+        private static FormValidation validateColor(String value) {
+            if (value == null || value.isEmpty() || LogParserDisplayConsts.isValidColor(value)) {
+                return FormValidation.ok();
+            }
+            return FormValidation.error("Please enter a CSS color name or a hex code like #db7400");
+        }
+
+        @POST
+        public FormValidation doCheckColorError(@QueryParameter String value) {
+            Jenkins.get().checkPermission(Jenkins.ADMINISTER);
+            return validateColor(value);
+        }
+
+        @POST
+        public FormValidation doCheckColorWarning(@QueryParameter String value) {
+            Jenkins.get().checkPermission(Jenkins.ADMINISTER);
+            return validateColor(value);
+        }
+
+        @POST
+        public FormValidation doCheckColorInfo(@QueryParameter String value) {
+            Jenkins.get().checkPermission(Jenkins.ADMINISTER);
+            return validateColor(value);
+        }
+
         @Override
         public boolean configure(final StaplerRequest req, final JSONObject json)
                 throws FormException {
             useLegacyFormatting = false;
+            colorError = LogParserDisplayConsts.DEFAULT_COLOR_ERROR;
+            colorWarning = LogParserDisplayConsts.DEFAULT_COLOR_WARNING;
+            colorInfo = LogParserDisplayConsts.DEFAULT_COLOR_INFO;
             parsingRulesGlobal = new ArrayList<>();
             req.bindJSON(this, json);
             save();
