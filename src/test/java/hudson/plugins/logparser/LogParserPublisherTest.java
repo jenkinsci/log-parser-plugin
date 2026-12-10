@@ -52,4 +52,11 @@ class LogParserPublisherTest {
         assertThat(actual.getResult().getFailedToParseError()).isEqualTo(LogParserPublisher.NULL_PARSING_RULES);
     }
 
+    @Test
+    void deduplicateIsDisabledByDefaultAndSettable() {
+        LogParserPublisher publisher = new LogParserPublisher(false, null, null);
+        assertThat(publisher.deduplicate).isFalse();
+        publisher.setDeduplicate(true);
+        assertThat(publisher.deduplicate).isTrue();
+    }
 }
