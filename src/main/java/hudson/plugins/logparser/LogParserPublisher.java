@@ -19,6 +19,8 @@ import jenkins.model.Jenkins;
 import jenkins.tasks.SimpleBuildStep;
 import net.sf.json.JSONObject;
 import org.jenkinsci.Symbol;
+import org.kohsuke.accmod.Restricted;
+import org.kohsuke.accmod.restrictions.NoExternalUse;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
@@ -233,6 +235,7 @@ public class LogParserPublisher extends Recorder implements SimpleBuildStep, Ser
             this.useLegacyFormatting = useLegacyFormatting;
         }
 
+        @Restricted(NoExternalUse.class)
         public String getColorError() {
             return LogParserDisplayConsts.colorOrDefault(colorError, LogParserDisplayConsts.DEFAULT_COLOR_ERROR);
         }
@@ -242,6 +245,7 @@ public class LogParserPublisher extends Recorder implements SimpleBuildStep, Ser
             this.colorError = colorError;
         }
 
+        @Restricted(NoExternalUse.class)
         public String getColorWarning() {
             return LogParserDisplayConsts.colorOrDefault(colorWarning, LogParserDisplayConsts.DEFAULT_COLOR_WARNING);
         }
@@ -251,6 +255,7 @@ public class LogParserPublisher extends Recorder implements SimpleBuildStep, Ser
             this.colorWarning = colorWarning;
         }
 
+        @Restricted(NoExternalUse.class)
         public String getColorInfo() {
             return LogParserDisplayConsts.colorOrDefault(colorInfo, LogParserDisplayConsts.DEFAULT_COLOR_INFO);
         }

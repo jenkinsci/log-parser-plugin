@@ -3,6 +3,7 @@ package hudson.plugins.logparser;
 import hudson.Functions;
 import hudson.model.Action;
 import hudson.model.AbstractBuild;
+import hudson.model.Item;
 import hudson.model.Job;
 import hudson.model.Run;
 import hudson.plugins.logparser.action.LogParserProjectAction;
@@ -23,6 +24,7 @@ import java.util.Collection;
 import java.util.Collections;
 
 import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletResponse;
 
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.JFreeChart;
@@ -36,6 +38,7 @@ import org.jfree.data.category.CategoryDataset;
 import org.jfree.ui.RectangleInsets;
 import org.kohsuke.stapler.StaplerRequest;
 import org.kohsuke.stapler.StaplerResponse;
+import org.kohsuke.stapler.verb.GET;
 
 public class LogParserAction implements Action, SimpleBuildStep.LastBuildAction {
 
@@ -109,19 +112,33 @@ public class LogParserAction implements Action, SimpleBuildStep.LastBuildAction 
         }
     }
 
+    @GET
     public void doDynamic(final StaplerRequest req, final StaplerResponse rsp)
             throws IOException, ServletException, InterruptedException {
+        build.checkPermission(Item.READ);
         final String dir = result.getHtmlLogPath();
         final String file = req.getRestOfPath();
         final String fileArray[] = file.split("/");
         final String lastFileInPath = fileArray[fileArray.length - 1];
-        final File f = new File(dir + "/" + lastFileInPath);
+        if (lastFileInPath.isEmpty() || lastFileInPath.equals(".") || lastFileInPath.equals("..")
+                || lastFileInPath.indexOf('\\') >= 0) {
+            rsp.sendError(HttpServletResponse.SC_NOT_FOUND);
+            return;
+        }
+        final File base = new File(dir).getCanonicalFile();
+        final File f = new File(base, lastFileInPath).getCanonicalFile();
+        if (!base.equals(f.getParentFile())) {
+            rsp.sendError(HttpServletResponse.SC_NOT_FOUND);
+            return;
+        }
         rsp.serveFile(req, f.toURI().toURL());
 
     }
 
+    @GET
     public void doGraph(StaplerRequest req, StaplerResponse rsp)
             throws IOException {
+        build.checkPermission(Item.READ);
         if (ChartUtil.awtProblemCause != null) {
             // not available. send out error message
             rsp.sendRedirect2(req.getContextPath() + "/images/headless.png");
@@ -135,8 +152,10 @@ public class LogParserAction implements Action, SimpleBuildStep.LastBuildAction 
                 calcDefaultSize());
     }
 
+    @GET
     public void doGraphMap(StaplerRequest req, StaplerResponse rsp)
             throws IOException {
+        build.checkPermission(Item.READ);
         if (req.checkIfModified(this.getOwner().getTimestamp(), rsp))
             return;
         ChartUtil.generateClickableMap(req, rsp,
