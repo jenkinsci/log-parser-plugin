@@ -1,6 +1,7 @@
 package hudson.plugins.logparser;
 
 import java.util.HashMap;
+import java.util.regex.Pattern;
 import org.apache.commons.text.WordUtils;
 
 public class LogParserDisplayConsts {
@@ -11,6 +12,13 @@ public class LogParserDisplayConsts {
     final private HashMap<String, String> linkListDisplayPlural = new HashMap<>();
 
     public static final String DEFAULT_COLOR = "blue";
+    public static final String DEFAULT_COLOR_ERROR = "red";
+    public static final String DEFAULT_COLOR_WARNING = "orange";
+    public static final String DEFAULT_COLOR_INFO = "blue";
+
+    // CSS color name or hex code. Strict on purpose: the value ends up in a style attribute.
+    private static final Pattern COLOR_PATTERN = Pattern.compile("[a-zA-Z]+|#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})");
+
     public static final String DEFAULT_ICON = "blue.gif";
 
     public static String getDefaultLinkListDisplay(String status) {
@@ -21,11 +29,24 @@ public class LogParserDisplayConsts {
         return getDefaultLinkListDisplay(status) + "s";
     }
 
+    public static boolean isValidColor(String color) {
+        return color != null && COLOR_PATTERN.matcher(color.trim()).matches();
+    }
+
+    /** Returns the trimmed color if valid, otherwise the given default. */
+    static String colorOrDefault(String color, String defaultColor) {
+        return isValidColor(color) ? color.trim() : defaultColor;
+    }
+
     public LogParserDisplayConsts() {
+        this(null, null, null);
+    }
+
+    public LogParserDisplayConsts(String colorError, String colorWarning, String colorInfo) {
         // Color of each status
-        colorTable.put(LogParserConsts.ERROR, "red");
-        colorTable.put(LogParserConsts.WARNING, "orange");
-        colorTable.put(LogParserConsts.INFO, "blue");
+        colorTable.put(LogParserConsts.ERROR, colorOrDefault(colorError, DEFAULT_COLOR_ERROR));
+        colorTable.put(LogParserConsts.WARNING, colorOrDefault(colorWarning, DEFAULT_COLOR_WARNING));
+        colorTable.put(LogParserConsts.INFO, colorOrDefault(colorInfo, DEFAULT_COLOR_INFO));
         colorTable.put(LogParserConsts.START, "blue");
         colorTable.put(LogParserConsts.DEBUG, "grey");
 

@@ -38,7 +38,7 @@ public class LogParserParser {
     final private ArrayList<String> headerForSection = new ArrayList<>();
     private int sectionCounter = 0;
 
-    final private LogParserDisplayConsts displayConstants = new LogParserDisplayConsts();
+    final private LogParserDisplayConsts displayConstants;
 
     final private VirtualChannel channel;
     final private boolean preformattedHtml;
@@ -55,6 +55,14 @@ public class LogParserParser {
     public LogParserParser(final FilePath parsingRulesFile,
             final boolean preformattedHtml, final VirtualChannel channel)
             throws IOException {
+        this(parsingRulesFile, preformattedHtml, channel, new LogParserDisplayConsts());
+    }
+
+    public LogParserParser(final FilePath parsingRulesFile,
+            final boolean preformattedHtml, final VirtualChannel channel,
+            final LogParserDisplayConsts displayConstants)
+            throws IOException {
+        this.displayConstants = displayConstants;
 
         // init logger
         final Logger logger = Logger.getLogger(getClass().getName());
