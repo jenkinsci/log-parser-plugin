@@ -36,6 +36,7 @@ public class LogParserPublisher extends Recorder implements SimpleBuildStep, Ser
     public boolean unstableOnWarning;
     public boolean failBuildOnError;
     public boolean showGraphs;
+    public boolean deduplicate;
     public String parsingRulesPath = null;
     public boolean useProjectRule;
     public String projectRulePath = null;
@@ -90,6 +91,11 @@ public class LogParserPublisher extends Recorder implements SimpleBuildStep, Ser
     }
 
     @DataBoundSetter
+    public void setDeduplicate(boolean deduplicate) {
+        this.deduplicate = deduplicate;
+    }
+
+    @DataBoundSetter
     public void setShowGraphs(boolean showGraphs) {
         this.showGraphs = showGraphs;
     }
@@ -116,6 +122,7 @@ public class LogParserPublisher extends Recorder implements SimpleBuildStep, Ser
                 parsingRulesFile = new FilePath(new File(parsingRulesPath));
             }
             final LogParserParser parser = new LogParserParser(parsingRulesFile, preformattedHtml, launcher.getChannel());
+            parser.setDeduplicate(deduplicate);
             // Parse the build's log according to these rules and get the result
             result = parser.parseLog(build);
 

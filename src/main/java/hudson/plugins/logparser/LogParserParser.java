@@ -42,6 +42,15 @@ public class LogParserParser {
 
     final private VirtualChannel channel;
     final private boolean preformattedHtml;
+    private boolean deduplicate;
+
+    /**
+     * If true, a line that matches a status (error, warning, ...) is only counted and
+     * highlighted the first time its text occurs; identical repeats are shown as plain lines.
+     */
+    public void setDeduplicate(final boolean deduplicate) {
+        this.deduplicate = deduplicate;
+    }
 
     public LogParserParser(final FilePath parsingRulesFile,
             final boolean preformattedHtml, final VirtualChannel channel)
@@ -363,8 +372,12 @@ public class LogParserParser {
             String line;
             String status;
             int line_num = 0;
+            final DuplicateFilter duplicateFilter = new DuplicateFilter();
             while ((line = reader.readLine()) != null) {
                 status = lineStatusMatches.get(String.valueOf(line_num));
+                if (deduplicate && duplicateFilter.isDuplicate(status, line)) {
+                    status = null;
+                }
                 final String parsedLine = parseLine(line, status);
                 // This is for displaying sections in the links part
                 writer.write(parsedLine);
