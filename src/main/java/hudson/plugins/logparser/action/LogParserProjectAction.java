@@ -1,6 +1,7 @@
 package hudson.plugins.logparser.action;
 
 import hudson.model.Action;
+import hudson.model.Item;
 import hudson.model.Run;
 import hudson.model.Job ;
 import hudson.plugins.logparser.LogParserAction;
@@ -12,6 +13,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.kohsuke.stapler.StaplerRequest;
 import org.kohsuke.stapler.StaplerResponse;
+import org.kohsuke.stapler.verb.GET;
 
 /**
  * Created by IntelliJ IDEA.
@@ -63,7 +65,9 @@ public class LogParserProjectAction implements Action {
         return null;
     }
 
+    @GET
     public void doTrend(StaplerRequest req, StaplerResponse rsp) throws IOException, ServletException {
+        job.checkPermission(Item.READ);
         LogParserAction a = this.getLastLogParserAction();
         if (a != null) {
             a.doGraph(req, rsp);
@@ -72,7 +76,9 @@ public class LogParserProjectAction implements Action {
         }
     }
 
+    @GET
     public void doTrendMap( StaplerRequest req, StaplerResponse rsp) throws IOException, ServletException {
+        job.checkPermission(Item.READ);
         LogParserAction a = this.getLastLogParserAction();
         if (a != null) {
             a.doGraphMap(req, rsp);
