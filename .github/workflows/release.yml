@@ -1,116 +1,33 @@
 name: create release
-run-name: "Release ${{ inputs.releaseversion }}"
+run-name: "Release ${{ inputs.release_type == 'custom' && inputs.custom_version || inputs.release_type }}"
 
 on:
     workflow_dispatch:
         inputs:
-            releaseversion:
-                description: 'Release version (<major>.<minor>.<patch>)'
-                required: true
+            release_type:
+                description: 'Release type (patch, minor, major or custom)'
+                type: choice
+                default: patch
+                options: [patch, minor, major, custom]
+            custom_version:
+                description: "Release version (<major>.<minor>.<patch>), only used when release type is 'custom'"
                 type: string
-                default: "X.Y.Z"
 
 jobs:
     release:
-        runs-on: ubuntu-latest
         permissions:
-            packages: write
-            contents: write
-            attestations: write
-            id-token: write
-            pull-requests: write
-
-        steps:
-            -   name: Check out
-                uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-                with:
-                    fetch-depth: 0
-
-            -   name: set git config
-                env:
-                    GH_TOKEN: ${{ github.token }}
-                run: |
-                    git config --global user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
-                    git config --global user.name "$(gh api /users/${GITHUB_ACTOR} | jq .name -r)"
-
-            -   name: Set up JDK
-                uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
-                with:
-                    distribution: 'temurin'
-                    java-version: 25.0.5+100000002.0.LTS
-                    cache: 'maven'
-
-            -   name: Setup settings.xml
-                uses: s4u/maven-settings-action@4cfd36368400327fd45dcb28f190ae7b85533deb # v4.1.0
-                with:
-                    override: true
-                    servers: |
-                        [{
-                            "id": "maven.jenkins-ci.org",
-                            "username": "${{ vars.OSS_JENKINS_USER }}",
-                            "password": "${{ secrets.OSS_JENKINS_PASS }}"
-                        }]
-
-            -   name: Create release
-                id: create-release
-                env:
-                    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                run: |
-                    export TZ="Europe/Berlin"
-                    git checkout -b release/${{ inputs.releaseversion }}
-                    # TODO: Workaround for maven release not updating
-                    ./mvnw versions:set -DnewVersion=${{ inputs.releaseversion }}
-                    git commit --amend -m "chore: Release ${{ inputs.releaseversion }}"
-                    ./mvnw deploy -DskipTests=true -DskipITs=true
-                    git tag v${{ inputs.releaseversion }}
-                    #./mvnw release:prepare release:perform -B -DreleaseVersion=${{ inputs.releaseversion }} -DskipTests=true -DskipITs=true -DlocalCheckout=true -Darguments="-DskipTests=true -DskipITs=true"
-                    # manually push
-                    git push --tags
-                    git push origin release/${{ inputs.releaseversion }}
-                    git branch --set-upstream-to=origin/release/${{ inputs.releaseversion }} release/${{ inputs.releaseversion }} || true
-                    # write version info
-                    cat <<EOF >target/config.json
-                    {
-                      "version": "${{ inputs.releaseversion }}"
-                    }
-                    EOF
-
-            -   name: Conventional Changelog Action
-                id: create-changelog
-                uses: TriPSs/conventional-changelog-action@ee43def3241429afddab215ba89090cbf64fb45c # v6
-                with:
-                    input-file: CHANGELOG.md
-                    github-token: ${{ secrets.GITHUB_TOKEN }}
-                    version-file: target/config.json
-                    pre-release: true
-                    skip-bump: true
-                    skip-tag: true
-                    skip-on-empty: true
-                    tag-prefix: 'v'
-
-            -   name: tag-and-release
-                id: tag-and-release
-                uses: avakar/tag-and-release@8f4b627f03fe59381267d3925d39191e27f44236 # v1.0.0
-                with:
-                    release_name: ${{ github.event.inputs.releaseversion }}
-                    tag_name: v${{ github.event.inputs.releaseversion }}
-                    draft: true
-                env:
-                    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-            -   name: Create Pull Request
-                id: create-pr
-                uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
-                with:
-                    commit-message: Update report
-                    committer: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-                    author: ${{ github.actor }} <${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com>
-                    branch: release/${{ inputs.releaseversion }}
-                    base: develop
-                    title: '[Release] ${{ inputs.releaseversion }}'
-                    body: |
-                        Release Plugin v${{ inputs.releaseversion }}
-                    labels: |
-                        release
-                    assignees: hypery2k
-                    draft: false
+            contents: read
+        uses: m13tLabs/gh-actions-templates/.github/workflows/maven-release.yml@436c5cd47894d4e114902387182e84633eb52e83 # main
+        with:
+            release_type: ${{ inputs.release_type }}
+            custom_version: ${{ inputs.custom_version }}
+            client_id: ${{ vars.CI_CLIENT_ID }}
+            server_id: maven.jenkins-ci.org
+            maven_args: '-DskipTests=true -DskipITs=true'
+        secrets:
+            CI_PRIVATE_KEY: ${{ secrets.CI_PRIVATE_KEY }}
+            OSS_SONATYPE_USER: ${{ vars.OSS_JENKINS_USER }}
+            OSS_SONATYPE_PASS: ${{ secrets.OSS_JENKINS_PASS }}
+            # Jenkins' repository doesn't need signed artifacts
+            OSS_SONATYPE_GPG_PRIVATE_KEY: ''
+            OSS_SONATYPE_GPG_PASSPHRASE: ''

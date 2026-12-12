@@ -1,4 +1,108 @@
-## [](https://github.com/jenkinsci/log-parser-plugin/compare/v2.5.0...v) (2025-05-16)
+## [3.1.1](https://github.com/jenkinsci/log-parser-plugin/compare/v3.1.0...v3.1.1) (2026-12-12)
+
+### Bug Fixes
+
+* Resolve security findings ([56aee9b](https://github.com/jenkinsci/log-parser-plugin/commit/56aee9b66a6b4746785ce89c666a5ebb2a1b9bf3))
+
+
+
+
+## [3.1.0](https://github.com/jenkinsci/log-parser-plugin/compare/v3.0.9...v3.1.0) (2026-12-10)
+
+### Bug Fixes
+
+* Remove duplicate string matches ([45cdb93](https://github.com/jenkinsci/log-parser-plugin/commit/45cdb932da0b09df8b921651f31004aa94bad1f1))
+
+
+
+### Features
+
+* Make log parser plugin working with workflow ([32c1c2b](https://github.com/jenkinsci/log-parser-plugin/commit/32c1c2b73f2a636f73eb5f9cf04a3176aa962acd))
+
+* Allow configuration of colors ([66f2a18](https://github.com/jenkinsci/log-parser-plugin/commit/66f2a18417c1b3be7ad4ce58a5e88df1f0c9a9d4))
+
+
+
+
+## [3.0.9](https://github.com/jenkinsci/log-parser-plugin/compare/v3.0.8...v3.0.9) (2026-11-13)
+
+### Bug Fixes
+
+* Close the log stream in LogParserStatusComputer ([9a320e8](https://github.com/jenkinsci/log-parser-plugin/commit/9a320e854a3001db5968c1906111c77bf19f7e2e))
+
+
+
+
+## [3.0.8](https://github.com/jenkinsci/log-parser-plugin/compare/v3.0.7...v3.0.8) (2026-10-23)
+
+
+## [3.0.7](https://github.com/jenkinsci/log-parser-plugin/compare/v3.0.6...v3.0.7) (2026-10-04)
+
+
+## [3.0.6](https://github.com/jenkinsci/log-parser-plugin/compare/v3.0.5...v3.0.6) (2026-09-16)
+
+
+## [3.0.5](https://github.com/jenkinsci/log-parser-plugin/compare/v3.0.4...v3.0.5) (2026-08-04)
+
+
+## [3.0.4](https://github.com/jenkinsci/log-parser-plugin/compare/v3.0.3...v3.0.4) (2026-07-30)
+
+
+## [3.0.3](https://github.com/jenkinsci/log-parser-plugin/compare/v3.0.2...v3.0.3) (2026-05-23)
+
+### Bug Fixes
+
+* **Deps:** Revert to Java 17 version of plugins ([da6a17b](https://github.com/jenkinsci/log-parser-plugin/commit/da6a17b06b006171cd1ccd647acbe93a30273346))
+
+
+
+### Dependency Updates
+
+* **deps:** Bump org.jenkins-ci.plugins:plugin ([a418962](https://github.com/jenkinsci/log-parser-plugin/commit/a4189622608d4e18c8be468a5e0400fe44de16f4))
+
+
+
+
+## [3.0.2](https://github.com/jenkinsci/log-parser-plugin/compare/v3.0.1...v3.0.2) (2026-01-10)
+
+
+## [3.0.1](https://github.com/jenkinsci/log-parser-plugin/compare/v3.0.0...v3.0.1) (2026-01-10)
+
+
+## [3.0.0](https://github.com/jenkinsci/log-parser-plugin/compare/v2.5.0...v3.0.0) (2026-01-08)
+
+### Dependency Updates
+
+* **deps:** Bump io.jenkins.tools.bom:bom-2.492.x ([a9d9a2a](https://github.com/jenkinsci/log-parser-plugin/commit/a9d9a2acb443f9925841cb3411ec1b71ebef39ee))
+
+* **deps:** Bump io.jenkins.tools.bom:bom-2.492.x ([2c71ed5](https://github.com/jenkinsci/log-parser-plugin/commit/2c71ed5db632c11ba2a1738a8f224bb6c4ce8ae9))
+
+* **deps:** Bump io.jenkins.tools.bom:bom-2.492.x ([4ec01de](https://github.com/jenkinsci/log-parser-plugin/commit/4ec01de42940356f51c06c444e3ca92cbbf9f168))
+
+* **deps:** Bump org.jenkins-ci.plugins:plugin from 5.16 to 5.18 ([d393ff1](https://github.com/jenkinsci/log-parser-plugin/commit/d393ff1da1aedcdb7db9bd8fe2c57fa492c3dff1))
+
+* **deps:** Bump io.jenkins.tools.bom:bom-2.492.x ([5cfe481](https://github.com/jenkinsci/log-parser-plugin/commit/5cfe4811951aed9fbf97a60126cff27fd280db17))
+
+* **deps:** Bump org.apache.maven.plugins:maven-pmd-plugin ([a93e528](https://github.com/jenkinsci/log-parser-plugin/commit/a93e5284cc7903651df412e016d68e38d3cb8445))
+
+* **deps:** Bump org.jenkins-ci.plugins:plugin from 5.18 to 5.26 ([9582d63](https://github.com/jenkinsci/log-parser-plugin/commit/9582d63ffc38762536a93f6161961b341c26ad62))
+
+* **deps:** Bump io.jenkins.tools.bom:bom-2.492.x ([9b36fed](https://github.com/jenkinsci/log-parser-plugin/commit/9b36fed4d5b6ef39aa788b9d2ffe24c6f9790b43))
+
+* **deps:** Bump org.apache.maven.plugins:maven-pmd-plugin ([837758a](https://github.com/jenkinsci/log-parser-plugin/commit/837758a87792f59aa65280db1869f06eac9bfc26))
+
+* **deps:** Bump io.jenkins.tools.bom:bom-2.492.x ([d25c79d](https://github.com/jenkinsci/log-parser-plugin/commit/d25c79d3d208a32c1b63b539f32c02df00e0e67d))
+
+* **deps:** Bump org.jenkins-ci.plugins:plugin from 5.26 to 5.28 ([ca408dc](https://github.com/jenkinsci/log-parser-plugin/commit/ca408dca2b47b1934d8eb4e7943bb5f63e836daf))
+
+* **deps:** Bump org.jenkins-ci.plugins:plugin ([3ceb34d](https://github.com/jenkinsci/log-parser-plugin/commit/3ceb34d5521801762b2c0538f6f73b54a2580a3d))
+
+* **deps:** Bump org.apache.struts:struts2-core ([9252253](https://github.com/jenkinsci/log-parser-plugin/commit/925225324e8a9d55c7afe810e8fd0f4c994abeb2))
+
+* **deps:** Bump org.jenkins-ci.plugins:plugin ([77efefa](https://github.com/jenkinsci/log-parser-plugin/commit/77efefa1dd515bf5d6b6ccb4678664e332b7c943))
+
+
+
 
 ## [2.5.0](https://github.com/jenkinsci/log-parser-plugin/compare/v2.3.6...v2.5.0) (2025-05-16)
 
