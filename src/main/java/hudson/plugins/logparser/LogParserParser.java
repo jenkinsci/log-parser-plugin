@@ -375,7 +375,7 @@ public class LogParserParser {
 
         // Read log file from start - line by line and apply the statuses as
         // found by the threads.
-        String query = "time=yyyy-MM-dd HH:MM:ss.SSS&appendLog";
+        String query = "time=yyyy-MM-dd HH:mm:ss.SSS&appendLog";
         try (BufferedReader reader = TimestamperAPI.get().read(build, query)) {
             String line;
             String status;
