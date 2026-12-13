@@ -17,7 +17,7 @@ jobs:
     release:
         permissions:
             contents: read
-        uses: m13tLabs/gh-actions-templates/.github/workflows/maven-release.yml@436c5cd47894d4e114902387182e84633eb52e83 # main
+        uses: m13tLabs/gh-actions-templates/.github/workflows/maven-release.yml@193183725cd8008f94d1ad0c01832ded4af5a6da # main
         with:
             release_type: ${{ inputs.release_type }}
             custom_version: ${{ inputs.custom_version }}
