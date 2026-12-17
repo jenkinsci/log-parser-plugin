@@ -16,8 +16,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
- * The trend of the parsed console on the job page. With the new job page and the new build page, the job page has no
- * trend: the parsed console of a build is a detail of the build page.
+ * The trend of the parsed console on the job page and on the parsed console of a build. With the new job page and the
+ * new build page, the job page has no trend: the parsed console of a build is a detail of the build page, and the
+ * parsed console shows the trend.
  */
 @WithJenkins
 class LogParserTrendOnNewPagesTest {
@@ -60,6 +61,58 @@ class LogParserTrendOnNewPagesTest {
     @Test
     void classicJobPageShowsTrend() throws Exception {
         assertThat(jobPage("classic").asXml()).contains("Log Parser Trend").contains("logparser/trend");
+    }
+
+    @Test
+    void parsedConsoleShowsTrendWithNewPages() throws Exception {
+        assertThat(parsedConsole("alice").asXml())
+                .contains("Log Parser Trend")
+                .contains("src=\"graph?rel=../../\"");
+    }
+
+    @Test
+    void parsedConsoleShowsTrendWithClassicPages() throws Exception {
+        assertThat(parsedConsole("classic").asXml())
+                .contains("Log Parser Trend")
+                .contains("src=\"graph?rel=../../\"");
+    }
+
+    @Test
+    void parsedConsoleOfFirstBuildHasNoTrend() throws Exception {
+        try (JenkinsRule.WebClient wc = j.createWebClient().withJavaScriptEnabled(false).login("alice")) {
+            assertThat(wc.getPage(job.getBuildByNumber(1), "parsed_console/").asXml())
+                    .doesNotContain("Log Parser Trend");
+        }
+    }
+
+    @Test
+    void parsedConsoleWithoutGraphsHasNoTrend() throws Exception {
+        WorkflowJob noGraphs = j.createProject(WorkflowJob.class, "no-graphs");
+        noGraphs.setDefinition(new CpsFlowDefinition(
+                "node { writeFile file: 'rules.txt', text: 'error /ERROR/\\n'\n"
+                        + "logParser projectRulePath: 'rules.txt', useProjectRule: true }", true));
+        j.buildAndAssertSuccess(noGraphs);
+        j.buildAndAssertSuccess(noGraphs);
+        try (JenkinsRule.WebClient wc = j.createWebClient().withJavaScriptEnabled(false).login("alice")) {
+            assertThat(wc.getPage(noGraphs.getLastBuild(), "parsed_console/").asXml())
+                    .doesNotContain("Log Parser Trend");
+        }
+    }
+
+    @Test
+    void trendMapLinksToParsedConsole() throws Exception {
+        try (JenkinsRule.WebClient wc = j.createWebClient().withJavaScriptEnabled(false).login("alice")) {
+            String map = wc.goTo("job/p/2/parsed_console/graphMap?rel=../../", null)
+                    .getWebResponse()
+                    .getContentAsString();
+            assertThat(map).contains("../../1/parsed_console/").doesNotContain("testReport");
+        }
+    }
+
+    private HtmlPage parsedConsole(String user) throws Exception {
+        try (JenkinsRule.WebClient wc = j.createWebClient().withJavaScriptEnabled(false).login(user)) {
+            return wc.getPage(job.getLastBuild(), "parsed_console/");
+        }
     }
 
     /**
