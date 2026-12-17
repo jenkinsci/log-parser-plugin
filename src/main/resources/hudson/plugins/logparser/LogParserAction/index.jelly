@@ -7,6 +7,13 @@
   <l:layout title="Parsed Console Output">
     <st:include it="${it.owner}" page="sidepanel.jelly"/>
     <l:main-panel>
+      <j:if test="${it.showGraphs and it.previousAction != null}">
+        <!-- at least two data points are required for a trend report -->
+        <h2>Log Parser Trend</h2>
+        <div class="log-parser-trend">
+          <img src="graph?rel=../../" lazymap="graphMap?rel=../../" alt="[Log Parser Chart]"/>
+        </div>
+      </j:if>
       <j:if test="${parseSucceeded}">
         <table width="100%">
           <tr>
