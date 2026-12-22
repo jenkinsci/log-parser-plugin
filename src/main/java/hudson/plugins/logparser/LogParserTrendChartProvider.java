@@ -7,6 +7,7 @@ import edu.hm.hafner.echarts.LineSeries;
 import edu.hm.hafner.echarts.LinesChartModel;
 import edu.hm.hafner.echarts.LinesDataSet;
 import edu.hm.hafner.echarts.SeriesBuilder;
+import hudson.Extension;
 import hudson.model.Run;
 import io.jenkins.plugins.echarts.JenkinsPalette;
 import io.jenkins.plugins.metrics.model.TrendChartDefinition;
@@ -16,13 +17,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
-import org.jenkinsci.plugins.variant.OptionalExtension;
 
 /**
  * The trend of the errors, warnings and infos of the parsed console in the trends of a build, if the publisher shows
  * graphs. The classic job page shows the same trend, see {@code LogParserProjectAction/floatingBox.jelly}.
  */
-@OptionalExtension(requirePlugins = "metrics-aggregation")
+@Extension
 public class LogParserTrendChartProvider extends TrendChartProvider {
 
     static final String ID = "log-parser";

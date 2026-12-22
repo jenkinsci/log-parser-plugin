@@ -15,9 +15,9 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * The trend of the parsed console on the job page and on the parsed console of a build. With the new build page and
- * Metrics Aggregation, the trends of a build show it, see {@link LogParserTrendChartProvider}, so neither the job page
- * nor the parsed console does.
+ * The trend of the parsed console on the job page and on the parsed console of a build. With the new build page, the
+ * trends of a build show it, see {@link LogParserTrendChartProvider}, so neither the job page nor the parsed console
+ * does.
  */
 @WithJenkins
 class LogParserTrendOnNewPagesTest {
@@ -94,11 +94,6 @@ class LogParserTrendOnNewPagesTest {
             assertThat(wc.getPage(noGraphs.getLastBuild(), "parsed_console/").asXml())
                     .doesNotContain("Log Parser Trend");
         }
-    }
-
-    @Test
-    void trendsOfBuildNeedMetricsAggregation() {
-        assertThat(job.getLastBuild().getAction(LogParserAction.class).isTrendInTrendsOfBuild()).isTrue();
     }
 
     @Test
