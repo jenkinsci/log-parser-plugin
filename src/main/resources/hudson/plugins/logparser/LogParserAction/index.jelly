@@ -7,6 +7,15 @@
   <l:layout title="Parsed Console Output">
     <st:include it="${it.owner}" page="sidepanel.jelly"/>
     <l:main-panel>
+      <!-- the new build page shows the trend in the trends of a build if Metrics Aggregation is installed, see LogParserTrendChartProvider -->
+      <l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag" />
+      <j:if test="${it.showGraphs and it.previousAction != null and !(newBuildPage and it.trendInTrendsOfBuild)}">
+        <!-- at least two data points are required for a trend report -->
+        <h2>Log Parser Trend</h2>
+        <div class="log-parser-trend">
+          <img src="graph?rel=../../" lazymap="graphMap?rel=../../" alt="[Log Parser Chart]"/>
+        </div>
+      </j:if>
       <j:if test="${parseSucceeded}">
         <table width="100%">
           <tr>

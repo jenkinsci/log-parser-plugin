@@ -1,6 +1,7 @@
 package hudson.plugins.logparser;
 
 import hudson.Functions;
+import hudson.PluginWrapper;
 import hudson.model.Action;
 import hudson.model.AbstractBuild;
 import hudson.model.Item;
@@ -14,6 +15,7 @@ import hudson.util.DataSetBuilder;
 import hudson.util.ShiftedCategoryAxis;
 import hudson.util.StackedAreaRenderer2;
 
+import jenkins.model.Jenkins;
 import jenkins.tasks.SimpleBuildStep;
 
 import java.awt.Color;
@@ -36,6 +38,8 @@ import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.chart.renderer.category.StackedAreaRenderer;
 import org.jfree.data.category.CategoryDataset;
 import org.jfree.ui.RectangleInsets;
+import org.kohsuke.accmod.Restricted;
+import org.kohsuke.accmod.restrictions.NoExternalUse;
 import org.kohsuke.stapler.StaplerRequest;
 import org.kohsuke.stapler.StaplerResponse;
 import org.kohsuke.stapler.verb.GET;
@@ -64,6 +68,16 @@ public class LogParserAction implements Action, SimpleBuildStep.LastBuildAction 
      */
     public boolean isShowGraphs() {
         return showGraphs;
+    }
+
+    /**
+     * Whether the trends of a build on the new build page show the trend of the parsed console, see
+     * {@link LogParserTrendChartProvider}, which needs the Metrics Aggregation plugin.
+     */
+    @Restricted(NoExternalUse.class)
+    public boolean isTrendInTrendsOfBuild() {
+        PluginWrapper plugin = Jenkins.get().getPluginManager().getPlugin("metrics-aggregation");
+        return plugin != null && plugin.isActive();
     }
 
     public Collection<? extends Action> getProjectActions() {

@@ -63,7 +63,8 @@
 
     <dependencyManagement>
         <dependencies>
-            <!-- minimum versions required by metrics-aggregation -->
+            <!-- Metrics Aggregation, an optional dependency, needs these versions or newer, and bom-2.555.x manages older
+                 ones, so it would fail to load in tests. Remove them once the BOM manages these versions or newer. -->
             <dependency>
                 <groupId>io.jenkins.plugins</groupId>
                 <artifactId>data-tables-api</artifactId>
