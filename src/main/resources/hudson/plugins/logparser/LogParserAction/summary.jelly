@@ -1,14 +1,18 @@
 <?xml version="1.0"?>
 <?jelly escape-by-default='true'?>
 <j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:d="jelly:define" xmlns:l="/lib/layout" xmlns:t="/lib/hudson" xmlns:f="/lib/form" xmlns:i="jelly:fmt">
-  <j:set var="parseSucceeded" value="${it.result.failedToParseError == null}"/>
-  <j:set var="parseFailed" value="${it.result.failedToParseError != null}"/>
-  <t:summary icon="graph.gif">
-    <j:if test="${parseSucceeded}">
-      ${it.result.totalErrors} errors, ${it.result.totalWarnings} warnings
-    </j:if>
-    <j:if test="${parseFailed}">
-      Log parsing has failed
-    </j:if>
-  </t:summary>
+  <!-- the new build page shows the totals in its details, see LogParserDetail -->
+  <l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag" />
+  <j:if test="${!newBuildPage}">
+    <j:set var="parseSucceeded" value="${it.result.failedToParseError == null}"/>
+    <j:set var="parseFailed" value="${it.result.failedToParseError != null}"/>
+    <t:summary icon="graph.gif">
+      <j:if test="${parseSucceeded}">
+        ${%totals(it.result.totalErrors, it.result.totalWarnings)}
+      </j:if>
+      <j:if test="${parseFailed}">
+        Log parsing has failed
+      </j:if>
+    </t:summary>
+  </j:if>
 </j:jelly>

@@ -59,6 +59,13 @@ public class LogParserAction implements Action, SimpleBuildStep.LastBuildAction 
         this.showGraphs = showGraphs;
     }
 
+    /**
+     * Whether the trend of the parsed console is shown, on the job page and on the parsed console of a build.
+     */
+    public boolean isShowGraphs() {
+        return showGraphs;
+    }
+
     public Collection<? extends Action> getProjectActions() {
         if (showGraphs) {
             final Job<?, ?> job = build.getParent();
@@ -245,7 +252,7 @@ public class LogParserAction implements Action, SimpleBuildStep.LastBuildAction 
                     int column) {
                 ChartUtil.NumberOnlyBuildLabel label = (ChartUtil.NumberOnlyBuildLabel) dataset
                         .getColumnKey(column);
-                return relPath + label.build.getNumber() + "/testReport/";
+                return relPath + label.getRun().getNumber() + "/" + urlName + "/";
             }
 
             @Override
@@ -253,7 +260,7 @@ public class LogParserAction implements Action, SimpleBuildStep.LastBuildAction 
                     int column) {
                 ChartUtil.NumberOnlyBuildLabel label = (ChartUtil.NumberOnlyBuildLabel) dataset
                         .getColumnKey(column);
-                LogParserResult result = label.build.getAction(LogParserAction.class).getResult();
+                LogParserResult result = label.getRun().getAction(LogParserAction.class).getResult();
                 switch (row) {
                 case 0:
                     return "Errors: " + result.getTotalErrors();
