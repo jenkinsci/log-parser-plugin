@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?jelly escape-by-default='true'?>
 <j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:d="jelly:define" xmlns:l="/lib/layout" xmlns:t="/lib/hudson" xmlns:f="/lib/form" xmlns:i="jelly:fmt" xmlns:local="local">
-  <!-- the new job page has no trend if the new build page is on, which shows the parsed console of a build as a detail, see LogParserDetail -->
+  <!-- the new job page has no trend if the new build page is on, which shows the trend in the trends of a build, see LogParserTrendChartProvider, and the parsed console of a build as a detail, see LogParserDetail -->
   <l:userExperimentalFlag var="newJobPage" flagClassName="jenkins.model.experimentalflags.NewJobPageUserExperimentalFlag" />
   <l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag" />
   <j:if test="${!(newJobPage and newBuildPage)}">
