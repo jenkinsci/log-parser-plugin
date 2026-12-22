@@ -4,6 +4,7 @@ import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.Extension;
 import hudson.model.Run;
 import java.util.List;
+import jenkins.model.Jenkins;
 import jenkins.model.details.Detail;
 import jenkins.model.details.DetailFactory;
 import org.kohsuke.stapler.Stapler;
@@ -41,9 +42,13 @@ public class LogParserDetail extends Detail {
 
     @Override
     public String getLink() {
+        String url = ((Run<?, ?>) getObject()).getUrl() + action.getUrlName() + "/";
         StaplerRequest2 req = Stapler.getCurrentRequest2();
-        String contextPath = req != null ? req.getContextPath() : "";
-        return contextPath + "/" + ((Run<?, ?>) getObject()).getUrl() + action.getUrlName() + "/";
+        if (req != null) {
+            return req.getContextPath() + "/" + url;
+        }
+        String rootUrl = Jenkins.get().getRootUrl();
+        return rootUrl != null ? rootUrl + url : null;
     }
 
     @Extension
@@ -56,11 +61,12 @@ public class LogParserDetail extends Detail {
         @NonNull
         @Override
         public List<? extends Detail> createFor(@NonNull Run target) {
-            Run<?, ?> run = target;
-            return run.getActions(LogParserAction.class).stream()
-                    .filter(action -> action.getResult() != null)
-                    .map(action -> new LogParserDetail(run, action))
-                    .toList();
+            // the parsed console of a build shows the first result, as Stapler finds the first action of its URL
+            LogParserAction action = target.getAction(LogParserAction.class);
+            if (action == null || action.getResult() == null) {
+                return List.of();
+            }
+            return List.of(new LogParserDetail(target, action));
         }
     }
 }
