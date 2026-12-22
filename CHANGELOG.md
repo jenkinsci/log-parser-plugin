@@ -1,3 +1,18 @@
+
+## [3.2.1](https://github.com/jenkinsci/log-parser-plugin/compare/v3.1.1...v3.2.1) (2026-12-22)
+
+### Bug Fixes
+
+* Use correct timestamp format ([ef94bbb](https://github.com/jenkinsci/log-parser-plugin/commit/ef94bbbb13e312953b66ddbb810327928855dec5))
+
+
+
+### Features
+
+* Show the totals of the parsed console as a detail of the new build page ([060299f](https://github.com/jenkinsci/log-parser-plugin/commit/060299f2441fae2ce02b2b9fc34d12f38bb9b418))
+
+
+
 ## [3.1.1](https://github.com/jenkinsci/log-parser-plugin/compare/v3.1.0...v3.1.1) (2026-12-12)
 
 ### Bug Fixes
