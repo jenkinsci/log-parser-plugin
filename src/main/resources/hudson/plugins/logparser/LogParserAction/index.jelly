@@ -7,7 +7,9 @@
   <l:layout title="Parsed Console Output">
     <st:include it="${it.owner}" page="sidepanel.jelly"/>
     <l:main-panel>
-      <j:if test="${it.showGraphs and it.previousAction != null}">
+      <!-- the new build page shows the trend in the trends of a build, see LogParserTrendChartProvider -->
+      <l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag" />
+      <j:if test="${it.showGraphs and it.previousAction != null and !newBuildPage}">
         <!-- at least two data points are required for a trend report -->
         <h2>Log Parser Trend</h2>
         <div class="log-parser-trend">
