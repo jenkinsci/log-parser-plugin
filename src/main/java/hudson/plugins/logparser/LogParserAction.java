@@ -60,7 +60,7 @@ public class LogParserAction implements Action, SimpleBuildStep.LastBuildAction 
     }
 
     /**
-     * Whether the trend of the parsed console is shown, on the job page and on the parsed console of a build.
+     * Whether the trend of the parsed console is shown, on the job page and in the trends of a build.
      */
     public boolean isShowGraphs() {
         return showGraphs;
